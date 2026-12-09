@@ -16,12 +16,12 @@ export const allProduct = errorHandling(async (req, res, next) => {
   if (search) {
   
     const skip = (page - 1) * limit;
-    // const foundOneSearched = await productModel.find() sooooooooooon.
+    
     const products = await productModel
       .find({
         title: { $regex: search, $options: "i" },
       })
-      .skip(skip)
+      .skip(skip)   
       .limit(+limit);
 
     const total = await productModel.countDocuments({
